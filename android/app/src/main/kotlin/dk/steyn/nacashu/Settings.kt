@@ -30,14 +30,6 @@ object Settings {
         prefs(context).edit().putBoolean("snap_on_quick_launch", value).apply()
     }
 
-    /** Button labels on the left of the watch screen, for PebbleOS's Left-Handed mode. */
-    fun lefty(context: Context): Boolean =
-        prefs(context).getBoolean("lefty", false)
-
-    fun setLefty(context: Context, value: Boolean) {
-        prefs(context).edit().putBoolean("lefty", value).apply()
-    }
-
     /** Countdown, shutter and error sounds on the watch's speaker. */
     fun watchSounds(context: Context): Boolean =
         prefs(context).getBoolean("watch_sounds", true)
