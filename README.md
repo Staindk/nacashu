@@ -2,7 +2,7 @@
 
 ![Nacashu: native camera shutter for Pebble watches](docs/header.png)
 
-Nacashu turns your Pebble watch into a remote shutter for your phone's native (or chosen) camera app. The native camera app still takes the photo, so you get to make use of its superior processing.
+Nacashu turns your Pebble watch into a remote shutter for your phone's native (or chosen) camera app. The native camera app takes the photo, so you benefit from its superior processing.
 
 Status: version 0.3. It works on a Pixel 10 Pro with a Pebble Time 2, including from the lock screen. Other camera apps work after a one-time **Set shutter button**. Not on the Play Store yet.
 
@@ -26,13 +26,13 @@ This is the recommended way to install and set up Nacashu. We'll keep it up to d
 | UP | Timer: 0, 3, 5, 10 or 30 s | Reset timer and photo count |
 | DOWN | Photos: 1, 3, 5, 10 or ∞ | Open the camera |
 
-Photos in a run are about a second apart, and the watch counts down the timer and up the photos beside the shutter. Press any button to stop a countdown or a run of photos (∞ keeps going until you do). The watch remembers your choices for next time unless you turn off **Remember watchapp settings** in the phone app. While you use the watchapp, it pings the phone every 7 seconds to keep the Bluetooth connection in low-latency mode (otherwise the watch only listens for the phone about every 1.4 seconds, causing long and uneven delays between photos). The pings stop 5 minutes after your last button press.
+When set to take multiple photos, the shutter triggers about a second apart, and the watchapp shows the timer and the photo count beside the shutter. Press any button to stop a countdown or a run of photos (∞ keeps going until you stop it). The watch remembers your choices for next time unless you turn off **Remember watchapp settings** in the phone app. While you use the watchapp, it pings the phone every 7 seconds to keep the Bluetooth connection in low-latency mode (otherwise the watch only listens for the phone about every 1.4 seconds, causing long and uneven delays between photos). The pings stop 5 minutes after your last button press.
 
 On watches with a speaker (Pebble Time 2 and Pebble 2 Duo), the timer ticks each second for its last 10 seconds (with a higher pitch for the last two), a shutter click plays when the photo is taken, and a buzz plays when something goes wrong. Turn sounds off by toggling the **Sounds on the watch** setting in the phone app. All of the sounds are made in code: the ticks and buzz are notes in `main.c`, and the shutter click comes from `watch/tools/make_shutter_sound.py`.
 
 For lefty mode, turn on PebbleOS's own **Settings > Display > Orientation > Left-Handed**, then turn on **Lefty** in the phone app so the button labels move to the left (apps can't read the watch setting yet - keep monitoring https://github.com/Staindk/nacashu/issues/6).
 
-To take a photo from any watchface, set Nacashu as a Quick Launch app on the watch (**Settings > Quick Launch**) and turn on **Take photo when quick launching Nacashu on Pebble** in the phone app. Holding that button opens Nacashu, and the phone opens the camera and takes a photo more or less as soon as possible after stabilising to give your camera app a bit of time to focus.
+To take a photo from any watchface, set Nacashu as a Quick Launch app on the watch (**Settings > Quick Launch**) and turn on **Take photo when quick launching Nacashu on Pebble** in the phone app. Holding that button opens Nacashu, and the phone opens the camera and takes a photo more or less as soon as possible - after waiting a bit of time for your camera to stabilise and focus.
 
 ## How it works
 
@@ -58,7 +58,7 @@ To take a photo from any watchface, set Nacashu as a Quick Launch app on the wat
 
 ## Small and auditable on purpose
 
-The companion app asks for accessibility access, so it's kept small enough to read in one sitting:
+The companion app asks for accessibility access, so it's kept small enough to read without too much hassle:
 
 - The watchapp declares its Pebble app permissions in `watch/package.json` (`"usesPermissions": []`). The only one it gets is exchanging messages with this companion app, which the Pebble app adds because of the `companionApp` entry and asks you to allow.
 - Its only dependency is the official [PebbleKit 2](https://github.com/pebble-dev/PebbleKitAndroid2) library, and it has no internet permission.
@@ -69,7 +69,7 @@ The companion app asks for accessibility access, so it's kept small enough to re
 ## Layout
 
 ```
-watch/            Watchapp (Pebble SDK 3). Targets emery (Time 2), flint (Pebble 2 Duo), gabbro (Round 2).
+watch/            Watchapp (Pebble SDK 3). Targets emery (Time 2), flint (Pebble 2 Duo), and gabbro (Round 2).
 watch/tools/      fake_phone.py: plays the phone side against the emulator. update_screenshots.py: used by CI.
                   make_name_images.py: draws the pixel-font app name for the watch and the phone app.
 android/          Companion app (Kotlin, minSdk 29).
@@ -102,8 +102,8 @@ See [TESTING.md](TESTING.md).
 
 ## Known gaps
 
-- **Shutter detection.** Only Pixel Camera works out of the box; other cameras need the one-time **Set shutter button** step. Nacashu remembers that button, or just that spot on the screen if the camera doesn't expose the button. Please share the view IDs of other cameras (TESTING.md shows how) so they can work out of the box too.
-- **Banking apps.** Some banking apps refuse to run while an accessibility service is on, especially one from an app that wasn't installed from the Play Store. If yours does, turn on **Turn accessibility off when I close Nacashu on my watch** under **Test / Debug** in the phone app. To turn the service back on quickly, set up Android's accessibility shortcut (**Settings > Accessibility > Nacashu > Nacashu shortcut**), then hold both volume keys for 3 seconds.
+- **Shutter detection.** Only Pixel Camera works out of the box; other cameras likely need the one-time **Set shutter button** step. Nacashu remembers that button, or just that spot on the screen if the camera doesn't expose the button. Please share the view IDs of other cameras (TESTING.md shows how) so they can work out of the box too.
+- **Banking apps.** Some banking and other security-focused apps may refuse to run while an accessibility service is on, especially one from an app that wasn't installed from the Play Store. If yours does, turn on **Turn accessibility off when I close Nacashu on my watch** under **Test / Debug** in the phone app. To turn the service back on quickly, set up Android's accessibility shortcut (**Settings > Accessibility > Nacashu > Nacashu shortcut**), then hold both volume keys for 3 seconds. My hope is that this is less of an issue once the companion app can be installed via the Play Store.
 
 ## License
 
