@@ -11,8 +11,7 @@ object ShutterProtocol {
 
     const val KEY_CMD = 1u
     const val KEY_STATUS = 2u
-    /** Phone to watch: 1 puts the button labels on the left (lefty mode), 0 on the right. */
-    const val KEY_LEFTY = 3u
+    // Key 3 was the old Lefty setting. The watch now reads PebbleOS's Left-Handed mode itself.
     /** Phone to watch: 1 plays sounds on the watch's speaker, 0 keeps it quiet. */
     const val KEY_SOUNDS = 4u
     /** Phone to watch: 1 keeps the timer and photo count for next time, 0 starts at 0 s and 1 photo. */
@@ -43,7 +42,6 @@ object ShutterProtocol {
     /** The settings the phone sends to the watch. */
     fun settingsMessage(context: Context): PebbleDictionary =
         mapOf(
-            KEY_LEFTY to PebbleDictionaryItem.UInt8(if (Settings.lefty(context)) 1u else 0u),
             KEY_SOUNDS to PebbleDictionaryItem.UInt8(if (Settings.watchSounds(context)) 1u else 0u),
             KEY_REMEMBER to PebbleDictionaryItem.UInt8(if (Settings.rememberChoices(context)) 1u else 0u),
         )

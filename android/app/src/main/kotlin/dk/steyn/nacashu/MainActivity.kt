@@ -141,12 +141,6 @@ class MainActivity : Activity() {
         })
         explain(Help.QUICK_LAUNCH)
 
-        column.addView(ShutterToggle(this, "Lefty: button labels on the left of the watch screen", Settings.lefty(this)) { checked ->
-            Settings.setLefty(this, checked)
-            sendSettingsToWatch()
-        })
-        explain(Help.LEFTY)
-
         column.addView(ShutterToggle(this, "Sounds on the watch", Settings.watchSounds(this)) { checked ->
             Settings.setWatchSounds(this, checked)
             sendSettingsToWatch()

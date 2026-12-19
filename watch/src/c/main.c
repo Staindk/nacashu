@@ -3,7 +3,7 @@
 // AppMessage keys and values. Must match ShutterProtocol.kt in the Android app.
 #define KEY_CMD    1
 #define KEY_STATUS 2
-#define KEY_LEFTY  3
+// Key 3 was the old phone-set lefty layout. It's no longer sent.
 #define KEY_SOUNDS 4
 #define KEY_REMEMBER 5
 
@@ -39,15 +39,14 @@ static const int PHOTO_OPTIONS[] = {1, 3, 5, 10, 0};
 #define BUSY_RETRY_MS 100
 #define BUSY_RETRIES 5
 
-// Keep the timer and photo count for next time. Set in the phone app and sent like lefty.
+// Keep the timer and photo count for next time. Set in the phone app and sent like sounds.
 #define PERSIST_KEY_REMEMBER 6
 
-// Lefty layout, set in the phone app and sent when the watchapp opens or the setting changes.
-// PebbleOS has its own Left-Handed setting (Settings > Display) that turns the screen and
-// buttons round, but apps can't read it, so the labels move left to stay next to the buttons.
-#define PERSIST_KEY_LEFTY 2
+// Key 2 held the old phone-set lefty layout. It's deleted at start-up.
+#define PERSIST_KEY_OLD_LEFTY 2
 
-// Sounds on or off, set in the phone app the same way as lefty. Defaults to on.
+// Sounds on or off, set in the phone app and sent when the watchapp opens or the setting
+// changes. Defaults to on.
 #define PERSIST_KEY_SOUNDS 4
 
 // Status messages are wiped after this long, so an old "Done" doesn't look like a new one.
@@ -595,6 +594,18 @@ static void prv_shutter_update(Layer *layer, GContext *ctx) {
   graphics_fill_circle(ctx, GPoint(r, r), r - 6);
 }
 
+// PebbleOS's Left-Handed setting (Settings > Display > Orientation) turns the screen and buttons
+// round for every app, which puts the buttons on the left. Apps can't read the setting itself,
+// but an action bar that follows the orientation knows which side the buttons are on. This one is
+// never shown; it only answers that question.
+static bool prv_buttons_on_left(void) {
+  ActionBarLayer *probe = action_bar_layer_create();
+  action_bar_layer_set_follows_orientation(probe, true);
+  const bool left = action_bar_layer_is_on_left(probe);
+  action_bar_layer_destroy(probe);
+  return left;
+}
+
 // Buttons and their labels on one side, the app name along the other edge.
 static void prv_apply_lefty(void) {
   const GTextAlignment align = s_lefty ? GTextAlignmentLeft : GTextAlignmentRight;
@@ -637,13 +648,6 @@ static void prv_click_config(void *context) {
 
 static void prv_inbox_received(DictionaryIterator *iter, void *context) {
   s_last_msg_ms = prv_now_ms();  // Receiving keeps Bluetooth quick too.
-  Tuple *lefty = dict_find(iter, KEY_LEFTY);
-  if (lefty && (lefty->value->uint8 != 0) != s_lefty) {
-    s_lefty = lefty->value->uint8 != 0;
-    persist_write_bool(PERSIST_KEY_LEFTY, s_lefty);
-    prv_apply_lefty();
-  }
-
   Tuple *sounds = dict_find(iter, KEY_SOUNDS);
   if (sounds) {
     s_sounds = sounds->value->uint8 != 0;
@@ -787,7 +791,8 @@ static void prv_window_unload(Window *window) {
 }
 
 static void prv_init(void) {
-  s_lefty = persist_read_bool(PERSIST_KEY_LEFTY);
+  s_lefty = prv_buttons_on_left();
+  persist_delete(PERSIST_KEY_OLD_LEFTY);
   if (persist_exists(PERSIST_KEY_SOUNDS)) {
     s_sounds = persist_read_bool(PERSIST_KEY_SOUNDS);
   }

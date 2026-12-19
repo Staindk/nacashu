@@ -30,7 +30,7 @@ When set to take multiple photos, the shutter triggers about a second apart, and
 
 On watches with a speaker (Pebble Time 2 and Pebble 2 Duo), the timer ticks each second for its last 10 seconds (with a higher pitch for the last two), a shutter click plays when the photo is taken, and a buzz plays when something goes wrong. Turn sounds off by toggling the **Sounds on the watch** setting in the phone app. All of the sounds are made in code: the ticks and buzz are notes in `main.c`, and the shutter click comes from `watch/tools/make_shutter_sound.py`.
 
-For lefty mode, turn on PebbleOS's own **Settings > Display > Orientation > Left-Handed**, then turn on **Lefty** in the phone app so the button labels move to the left (apps can't read the watch setting yet - keep monitoring https://github.com/Staindk/nacashu/issues/6).
+Lefty mode is detected automatically: turn on PebbleOS's own **Settings > Display > Orientation > Left-Handed** and Nacashu moves its button labels to the left, next to the buttons. This needs PebbleOS 4.48 or newer, which lets apps ask which side the buttons are on.
 
 To take a photo from any watchface, set Nacashu as a Quick Launch app on the watch (**Settings > Quick Launch**) and turn on **Take photo when quick launching Nacashu on Pebble** in the phone app. Holding that button opens Nacashu, and the phone opens the camera and takes a photo more or less as soon as possible - after waiting a bit of time for your camera to stabilise and focus.
 

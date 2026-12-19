@@ -11,7 +11,7 @@ Nacashu (short for Native Camera Shutter) collects no personal data, and shares 
 
 ## The watchapp (Pebble)
 
-The watchapp sends your button presses to the companion app through the Pebble app, and keeps your timer and lefty settings on the watch. It has no internet access of its own.
+The watchapp sends your button presses to the companion app through the Pebble app, and keeps your timer and photo count on the watch. It has no internet access of its own.
 
 ## Questions
 
